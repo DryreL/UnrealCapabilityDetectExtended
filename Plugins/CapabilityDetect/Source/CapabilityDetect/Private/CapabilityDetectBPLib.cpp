@@ -164,7 +164,7 @@ FString UCapabilityDetectBPLib::GetFullProcessorName()
 {
 #if PLATFORM_WINDOWS
 	const int bufferSize = 512;
-	char buffer[bufferSize];
+	char buffer[bufferSize] = {};
 	int size = bufferSize;
 	Intel_GetFullProcessorName(buffer, &size);
 	return FString(ANSI_TO_TCHAR(buffer));
@@ -177,7 +177,7 @@ FString UCapabilityDetectBPLib::GetProcessorName()
 {
 #if PLATFORM_WINDOWS
 	const int bufferSize = 512;
-	char buffer[bufferSize];
+	char buffer[bufferSize] = {};
 	int size = bufferSize;
 	Intel_GetProcessorName(buffer, &size);
 	return FString(ANSI_TO_TCHAR(buffer));

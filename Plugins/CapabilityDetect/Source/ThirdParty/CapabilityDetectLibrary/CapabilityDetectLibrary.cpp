@@ -43,7 +43,8 @@ DLLEXPORT bool Intel_IsIntelCPU(void)
 
 DLLEXPORT void Intel_InitializeResources()
 {
-	collector = new InfoCollector();
+	if (collector == nullptr)
+		collector = new InfoCollector();
 }
 
 DLLEXPORT int Intel_GetNumLogicalCores(void)
@@ -119,7 +120,7 @@ DLLEXPORT double Intel_GetMaxBaseFrequency()
 		double coreFreq = Intel_GetCoreFrequency();
 		double percentMaxFreq = Intel_GetCorePercMaxFrequency();
 
-		return ((coreFreq * 100) / percentMaxFreq);
+		return percentMaxFreq > 0 ? (coreFreq * 100) / percentMaxFreq : 0;
 	}
 	else
 		return 0;

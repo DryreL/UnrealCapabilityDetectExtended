@@ -92,6 +92,8 @@ public class CapabilityDetectLibrary : ModuleRules
 			// Use the project's main Binaries path for runtime dependencies (shipping builds)
 			PublicDelayLoadDLLs.Add("CapabilityDetectLibrary.dll");
 			RuntimeDependencies.Add(ProjectDllPath);
+			// Stage the DLL next to the module binary so BuildPlugin packages include it
+			RuntimeDependencies.Add("$(BinaryOutputDir)/CapabilityDetectLibrary.dll", SourceDll);
 			
 			System.Console.WriteLine("CapabilityDetectLibrary: Module configured successfully");
 		}

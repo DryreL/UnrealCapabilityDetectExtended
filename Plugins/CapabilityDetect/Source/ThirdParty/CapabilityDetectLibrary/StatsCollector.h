@@ -43,10 +43,10 @@ public:
 	std::string		mMetricName;
 #if defined(_WIN32) || defined(_WIN64)
 	std::wstring	mPDHPath;		// PDH Path to this metric's data source
-	HCOUNTER		mPDHCounter;	// Handle for this counter
+	HCOUNTER		mPDHCounter = nullptr;	// Handle for this counter
 	DWORD			mCounterType;
 #endif
-	double mCurrentValue;			// Current value of metric
+	double mCurrentValue = 0;		// Current value of metric
 	double GetCurrentValue();
 	void SetCurrentValue(double currentValue);
 	Metric();

@@ -1,5 +1,12 @@
 Intel Capability Detect Extended - Changelog
 
+Version 1.3
+- UE 5.9 compatibility (EngineVersion 5.9).
+- Fixed packaged plugin missing CapabilityDetectLibrary.dll in Binaries/Win64.
+- Frequency and memory counters now work on non-English Windows (PdhAddEnglishCounter).
+- Fixed leaks on repeated initialize/free, uninitialized processor name after FreeResources, and a division by zero in the base frequency.
+- Added automation tests and RunTests.ps1 (retries only failed tests).
+
 Version 1.2
 - UE 5.8 compatibility (EngineVersion 5.8, descriptor Version 3).
 - Missing-DLL or load failures are now logged only, no blocking editor dialog.

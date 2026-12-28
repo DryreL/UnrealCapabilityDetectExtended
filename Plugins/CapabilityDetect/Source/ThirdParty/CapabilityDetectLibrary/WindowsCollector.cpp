@@ -164,7 +164,7 @@ void InfoCollector::InitializeData()
 
 	if (mQueryHandle) {
 		for (auto& it : mMetricsVec) {
-			PdhAddCounter(mQueryHandle, (WCHAR*)(it)->mPDHPath.c_str(), 0, &((it)->mPDHCounter));
+			PdhAddEnglishCounterW(mQueryHandle, (WCHAR*)(it)->mPDHPath.c_str(), 0, &((it)->mPDHCounter));
 		}
 
 		PDH_STATUS status = PdhCollectQueryData(mQueryHandle);
@@ -187,7 +187,10 @@ InfoCollector::InfoCollector()
 	InitializeData();
 }
 
-InfoCollector::~InfoCollector() {}
+InfoCollector::~InfoCollector()
+{
+	if (mQueryHandle) PdhCloseQuery(mQueryHandle);
+}
 
 bool InfoCollector::IsIntelCPU()
 {
